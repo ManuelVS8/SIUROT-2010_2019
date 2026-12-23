@@ -22,7 +22,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((nombres) =>
       Promise.all(
         nombres
-          .filter((n) => n !== CACHE_NAME)
+          .filter((n) => n.startsWith('siurot-shell-') && n !== CACHE_NAME)
           .map((n) => caches.delete(n))
       )
     )
